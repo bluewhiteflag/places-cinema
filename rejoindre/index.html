@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rejoindre des places de cinéma · Places Cinéma</title>
+<style>
+  :root { --main: #C62828; --ink: #1B1B1B; --muted: #5F5F5F; --bg: #F6F5F3; --card: #FFFFFF; --line: #E5E2DE; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 32px 16px 48px; display: flex; flex-direction: column; gap: 16px; }
+  h1 { margin: 0; font-size: 24px; }
+  p { margin: 0; }
+  .muted { color: var(--muted); }
+  .btn { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 18px; border-radius: 14px; background: var(--main); color: #fff; font-weight: 700; font-size: 17px; text-decoration: none; text-align: center; border: 0; }
+  .btn.alt { background: var(--card); color: var(--main); border: 1.5px solid var(--main); }
+  button.btn { width: 100%; font-family: inherit; cursor: pointer; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="titre">Vous êtes invité à partager des places de cinéma</h1>
+  <p class="muted">Avec l’appli <b>Places Cinéma</b>, les places sont mises en commun : quand l’un coche une place utilisée, les autres le voient.</p>
+  <a class="btn" id="ouvrir" href="#">Ouvrir dans l’appli</a>
+  <button class="btn alt" id="copier" type="button">L’appli ne s’ouvre pas ? Copier l’invitation</button>
+  <p class="muted" id="copie" hidden>Invitation copiée. Dans l’appli : bouton « Partager mes places », puis « Coller une invitation ».</p>
+  <a class="btn alt" id="telecharger" href="https://github.com/bluewhiteflag/places-cinema/releases/latest">Je n’ai pas l’appli : la télécharger</a>
+  <div class="card">Après avoir installé l’appli, revenez sur le message reçu et touchez de nouveau le lien d’invitation.</div>
+  <p class="muted" id="incomplet" hidden>Ce lien d’invitation est incomplet. Demandez à la personne de vous le renvoyer.</p>
+</main>
+<script>
+  // Lien direct vers le dernier APK publié
+  fetch('https://api.github.com/repos/bluewhiteflag/places-cinema/releases/latest')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      var apk = ((j && j.assets) || []).filter(function (a) { return /\.apk$/.test(a.name); })[0];
+      if (apk) document.getElementById('telecharger').href = apk.browser_download_url;
+    }).catch(function () {});
+  (function () {
+    // La partie après « # » (carnet, clé, prénom) n'est jamais envoyée au site.
+    var inv = location.hash.replace(/^#/, '');
+    if (!/^[A-Za-z0-9]{8,64}\.[A-Za-z0-9]{16,128}/.test(inv)) {
+      document.getElementById('incomplet').hidden = false;
+      document.getElementById('ouvrir').hidden = true;
+      document.getElementById('copier').hidden = true;
+      return;
+    }
+    var parts = inv.split('.');
+    var nom = '';
+    try { nom = decodeURIComponent(parts.slice(2).join('.')); } catch (e) {}
+    if (nom) document.getElementById('titre').textContent = nom + ' vous invite à partager ses places de cinéma';
+    var page = location.origin + location.pathname.replace(/\/$/, '');
+    document.getElementById('ouvrir').href = 'intent://rejoindre#' + inv + '#Intent;scheme=placescinema;package=fr.placescinema.app;end';
+    document.getElementById('copier').onclick = function () {
+      var t = 'Invitation Places Cinéma : ' + page + '#' + inv;
+      function fait() { document.getElementById('copie').hidden = false; }
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(fait, function () { prompt('Copiez ce texte :', t); });
+      else prompt('Copiez ce texte :', t);
+    };
+  })();
+</script>
+</body>
+</html>

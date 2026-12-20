@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Places Cinéma</title>
+<style>
+  body { margin: 0; background: #F6F5F3; color: #1B1B1B; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 32px 16px 48px; display: flex; flex-direction: column; gap: 16px; }
+  h1 { margin: 0; font-size: 26px; }
+  p { margin: 0; }
+  .btn { display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 14px; background: #C62828; color: #fff; font-weight: 700; font-size: 17px; text-decoration: none; }
+  .muted { color: #5F5F5F; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Places Cinéma</h1>
+  <p>Une appli Android pour ranger ses places de cinéma UGC, Pathé et CGR reçues en PDF, les présenter en caisse, et les partager : quand l’un coche une place utilisée, les autres le voient.</p>
+  <a class="btn" id="telecharger" href="https://github.com/bluewhiteflag/places-cinema/releases/latest">Télécharger l’appli Android</a>
+  <p class="muted">Sur le téléphone : télécharger le fichier .apk, l’ouvrir, puis autoriser l’installation. Les mises à jour s’installent par-dessus.</p>
+</main>
+<script>
+  fetch('https://api.github.com/repos/bluewhiteflag/places-cinema/releases/latest')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      var apk = ((j && j.assets) || []).filter(function (a) { return /\.apk$/.test(a.name); })[0];
+      if (apk) document.getElementById('telecharger').href = apk.browser_download_url;
+    }).catch(function () {});
+</script>
+</body>
+</html>
