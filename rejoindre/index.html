@@ -27,7 +27,7 @@
   <button class="btn alt" id="copier" type="button">L’appli ne s’ouvre pas ? Copier l’invitation</button>
   <p class="muted" id="copie" hidden>Invitation copiée. Dans l’appli : bouton « Partager mes places », puis « Coller une invitation ».</p>
   <a class="btn alt" id="telecharger" href="https://github.com/bluewhiteflag/places-cinema/releases/latest">Je n’ai pas l’appli : la télécharger</a>
-  <div class="card">Après avoir installé l’appli, revenez sur le message reçu et touchez de nouveau le lien d’invitation.</div>
+  <p class="card" id="apres">Touchez « télécharger » : l’invitation est copiée en même temps. <b>Après l’installation, ouvrez l’appli</b> : elle vous proposera de rejoindre les places.</p>
   <p class="muted" id="incomplet" hidden>Ce lien d’invitation est incomplet. Demandez à la personne de vous le renvoyer.</p>
 </main>
 <script>
@@ -59,6 +59,12 @@
       if (navigator.clipboard) navigator.clipboard.writeText(t).then(fait, function () { prompt('Copiez ce texte :', t); });
       else prompt('Copiez ce texte :', t);
     };
+    // Télécharger : l'invitation est copiée aussi, l'appli la trouvera à son premier lancement.
+    document.getElementById('telecharger').addEventListener('click', function () {
+      var t = 'Invitation Places Cinéma : ' + page + '#' + inv;
+      if (navigator.clipboard) navigator.clipboard.writeText(t).catch(function () {});
+      document.getElementById('apres').innerHTML = '<b>Invitation copiée.</b> Une fois l’appli installée, ouvrez-la : elle vous proposera tout de suite de rejoindre les places.';
+    });
   })();
 </script>
 </body>
