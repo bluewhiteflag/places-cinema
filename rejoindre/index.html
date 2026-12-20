@@ -21,13 +21,13 @@
 </head>
 <body>
 <main>
-  <h1 id="titre">Vous êtes invité à partager des places de cinéma</h1>
+  <h1 id="titre">Vous êtes invité à vous connecter dans Places Cinéma</h1>
   <p class="muted">Avec l’appli <b>Places Cinéma</b>, les places sont mises en commun : quand l’un coche une place utilisée, les autres le voient.</p>
   <a class="btn" id="ouvrir" href="#">Ouvrir dans l’appli</a>
   <button class="btn alt" id="copier" type="button">L’appli ne s’ouvre pas ? Copier l’invitation</button>
-  <p class="muted" id="copie" hidden>Invitation copiée. Dans l’appli : bouton « Partager mes places », puis « Coller une invitation ».</p>
+  <p class="muted" id="copie" hidden>Invitation copiée. Dans l’appli : Réglages, tuile « Partager », puis « Coller une invitation ».</p>
   <a class="btn alt" id="telecharger" href="https://github.com/bluewhiteflag/places-cinema/releases/latest">Je n’ai pas l’appli : la télécharger</a>
-  <p class="card" id="apres">Touchez « télécharger » : l’invitation est copiée en même temps. <b>Après l’installation, ouvrez l’appli</b> : elle vous proposera de rejoindre les places.</p>
+  <p class="card" id="apres">Touchez « télécharger » : l’invitation est copiée en même temps. <b>Après l’installation, ouvrez l’appli</b> : elle vous proposera d’accepter la connexion.</p>
   <p class="muted" id="incomplet" hidden>Ce lien d’invitation est incomplet. Demandez à la personne de vous le renvoyer.</p>
 </main>
 <script>
@@ -50,7 +50,7 @@
     var parts = inv.split('.');
     var nom = '';
     try { nom = decodeURIComponent(parts.slice(2).join('.')); } catch (e) {}
-    if (nom) document.getElementById('titre').textContent = nom + ' vous invite à partager ses places de cinéma';
+    if (nom) document.getElementById('titre').textContent = nom + ' vous invite à vous connecter dans Places Cinéma';
     var page = location.origin + location.pathname.replace(/\/$/, '');
     document.getElementById('ouvrir').href = 'intent://rejoindre#' + inv + '#Intent;scheme=placescinema;package=fr.placescinema.app;end';
     document.getElementById('copier').onclick = function () {
@@ -63,7 +63,7 @@
     document.getElementById('telecharger').addEventListener('click', function () {
       var t = 'Invitation Places Cinéma : ' + page + '#' + inv;
       if (navigator.clipboard) navigator.clipboard.writeText(t).catch(function () {});
-      document.getElementById('apres').innerHTML = '<b>Invitation copiée.</b> Une fois l’appli installée, ouvrez-la : elle vous proposera tout de suite de rejoindre les places.';
+      document.getElementById('apres').innerHTML = '<b>Invitation copiée.</b> Une fois l’appli installée, ouvrez-la : elle vous proposera tout de suite d’accepter la connexion.';
     });
   })();
 </script>
